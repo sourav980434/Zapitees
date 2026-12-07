@@ -1,0 +1,259 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+:root {
+    --zp-black: #000000;
+    --zp-maroon: #840000;
+    --zp-crimson: #BD0000;
+    --zp-red: #FF0000;
+    --zp-surface: #F5F5F5;
+    --zp-canvas: #FFFFFF;
+    --zp-studio: #080808;
+    --zp-footer: #000000;
+    --zp-success: #15803D;
+    --zp-lookbook: #F3F1F1;
+    --zp-font-heading: 'Outfit', system-ui, sans-serif;
+    --zp-font-script: 'Satisfy', cursive;
+    --zp-font-body: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+    body {
+        font-family: var(--zp-font-body);
+        background-color: var(--zp-canvas);
+        color: #111111;
+    }
+
+    h1, h2, h3, .font-headline {
+        font-family: var(--zp-font-heading);
+    }
+}
+
+.font-script {
+    font-family: var(--zp-font-script);
+}
+
+.skewed-badge {
+    display: inline-block;
+    transform: skewX(-7deg);
+}
+
+.skewed-badge > span {
+    display: inline-block;
+    transform: skewX(7deg);
+}
+
+/* Subtle crimson graph-paper backdrop for customer reviews */
+.graph-grid {
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(to right, rgba(132, 0, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(132, 0, 0, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/* Dark ribbed studio wall for hanging t-shirt rack */
+.dark-studio-wall {
+    background-color: var(--zp-studio);
+    background-image:
+        radial-gradient(ellipse 65% 42% at 50% 0%, rgba(189, 0, 0, 0.16) 0%, rgba(255, 255, 255, 0.05) 36%, transparent 72%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 44px
+        );
+}
+
+.spotlight-beam {
+    background: radial-gradient(
+        ellipse at top,
+        rgba(255, 232, 204, 0.28) 0%,
+        rgba(189, 0, 0, 0.10) 45%,
+        transparent 75%
+    );
+}
+
+@keyframes announcementMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.announcement-marquee-viewport {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.announcement-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: announcementMarquee var(--announcement-duration, 48s) linear infinite;
+    will-change: transform;
+}
+
+.announcement-marquee-viewport:hover .announcement-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes rackMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.rack-marquee-viewport {
+    overflow: hidden;
+    position: relative;
+}
+
+.rack-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: rackMarquee 32s linear infinite;
+    will-change: transform;
+}
+
+.rack-marquee-viewport:hover .rack-marquee-track {
+    animation-play-state: paused;
+}
+
+.rack-item {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.rack-item::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 16px;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.24) 0%, rgba(189, 0, 0, 0.16) 45%, transparent 72%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.rack-item:hover {
+    transform: translateY(-6px) scale(1.04);
+    z-index: 15;
+}
+
+.rack-item:hover::before {
+    opacity: 1;
+}
+
+.rack-cta-glow {
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.26);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.rack-cta-glow:hover {
+    box-shadow: 0 0 34px rgba(255, 0, 0, 0.55);
+    background-color: var(--zp-crimson);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* 3D Coverflow Stage */
+.perspective-stage {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+}
+
+.coverflow-item {
+    transition:
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        filter 0.45s ease,
+        box-shadow 0.45s ease;
+    will-change: transform, opacity;
+}
+
+/* Try the Look depth-of-field styling */
+.look-card {
+    transition:
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.45s ease,
+        opacity 0.45s ease;
+    transform-origin: bottom center;
+}
+
+.look-card.is-center {
+    transform: scale(1.06);
+    filter: blur(0px);
+    opacity: 1;
+    z-index: 20;
+}
+
+.look-card.is-near {
+    transform: scale(0.92);
+    filter: blur(0.4px);
+    opacity: 0.9;
+    z-index: 10;
+}
+
+.look-card.is-outer {
+    transform: scale(0.8);
+    filter: blur(2.6px);
+    opacity: 0.65;
+    z-index: 5;
+}
+
+@keyframes hotspotPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(189, 0, 0, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 11px rgba(189, 0, 0, 0);
+    }
+}
+
+.hotspot-pin {
+    animation: hotspotPulse 2s infinite;
+}
+
+/* Hero track slide transition */
+.hero-track {
+    display: flex;
+    transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+}
+
+/* Floating bottom toast */
+#global-cart-toast {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+#global-cart-toast.is-hidden {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+    pointer-events: none;
+}
+
+#global-cart-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .announcement-marquee-track,
+    .rack-marquee-track,
+    .hotspot-pin {
+        animation: none !important;
+    }
+    .hero-track,
+    .coverflow-item,
+    .look-card,
+    .rack-item,
+    #global-cart-toast {
+        transition-duration: 0.01ms !important;
+    }
+}
