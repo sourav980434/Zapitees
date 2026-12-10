@@ -97,7 +97,12 @@
         <meta name="google-site-verification" content="{{ $publicFlags['gsc_meta'] }}">
     @endif
 
-    <link rel="icon" href="{{ asset('media/brand/cropped-zapitees-logo-512x512-1.webp') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('media/brand/zapitees-icon-192.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('media/brand/zapitees-icon-180.png') }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDesc }}">
+    <meta property="og:image" content="{{ asset('media/brand/zapitees-icon-512.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=Public+Sans:wght@500;600;700&family=Satisfy&display=swap" rel="stylesheet">
@@ -193,17 +198,11 @@
             </div>
 
             {{-- Center Brand Mark --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
-                <img src="{{ asset('media/brand/cropped-zapitees-logo-512x512-1.webp') }}" alt="Zapitees Z Logo"
-                     class="w-9 h-9 rounded-lg object-contain bg-black p-0.5 shadow-sm group-hover:scale-105 transition">
-                <div class="text-center leading-none">
-                    <div class="font-headline font-black text-xl md:text-2xl tracking-tight text-black">
-                        {{ $brandName }}
-                    </div>
-                    <div class="text-[9px] tracking-[0.26em] uppercase font-bold text-[var(--zp-maroon)]">
-                        {{ $brandTagline }}
-                    </div>
-                </div>
+            <a href="{{ route('home') }}" class="flex items-center justify-center shrink-0 group py-1">
+                <img src="{{ zp_media_url(zp_setting('brand.logo_light', 'media/brand/zapitees-logo-light.webp')) }}"
+                     alt="{{ $brandName }} — {{ $brandTagline }}"
+                     class="h-11 md:h-12 w-auto object-contain group-hover:scale-[1.03] transition">
+                <span class="sr-only">{{ $brandName }} — {{ $brandTagline }}</span>
             </a>
 
             {{-- Right Icons --}}
@@ -300,7 +299,9 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
                     <div class="lg:col-span-2 space-y-4">
                         <div class="flex items-center gap-3">
-                            <img src="{{ asset('media/brand/zapitees_footer_logo_final.webp') }}" alt="Zapitees" class="h-10 object-contain">
+                            <img src="{{ zp_media_url(zp_setting('brand.logo_dark', 'media/brand/zapitees-logo-dark.webp')) }}"
+                                 alt="{{ $brandName }} — {{ $brandTagline }}"
+                                 class="h-12 md:h-14 w-auto object-contain">
                         </div>
                         <p class="text-sm text-neutral-400 max-w-sm leading-relaxed">
                             {{ $brandTagline }} — Kolkata-born streetwear blending Bengali heritage, pop art, and 100% breathable cotton comfort.
@@ -348,7 +349,14 @@
             @endif
 
             <div class="{{ $compactFooter ? '' : 'pt-8' }} flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
-                <div>&copy; {{ date('Y') }} {{ $brandName }}. All rights reserved.</div>
+                <div class="flex items-center gap-3">
+                    @if ($compactFooter)
+                        <img src="{{ zp_media_url(zp_setting('brand.logo_dark', 'media/brand/zapitees-logo-dark.webp')) }}"
+                             alt="{{ $brandName }}"
+                             class="h-8 w-auto object-contain">
+                    @endif
+                    <span>&copy; {{ date('Y') }} {{ $brandName }}. All rights reserved.</span>
+                </div>
                 <div class="flex items-center gap-4">
                     <a href="{{ zp_setting('brand.instagram', 'https://www.instagram.com/zapitees/') }}" target="_blank" rel="noopener" class="hover:text-white">Instagram</a>
                     <a href="{{ zp_setting('brand.facebook', 'https://www.facebook.com/zapitees') }}" target="_blank" rel="noopener" class="hover:text-white">Facebook</a>

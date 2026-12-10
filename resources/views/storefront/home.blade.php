@@ -255,7 +255,7 @@
                         'name' => $c->name,
                         'count' => $c->products_count,
                         'url' => route('collection.show', $c->slug),
-                        'image' => $c->banner_image_path ? zp_media_url($c->banner_image_path) : zp_media_url('media/brand/zapitees_logo.webp'),
+                        'image' => $c->banner_image_path ? zp_media_url($c->banner_image_path) : zp_media_url('media/brand/zapitees-icon-512.webp'),
                     ])->values();
                 @endphp
 

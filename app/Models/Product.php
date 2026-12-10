@@ -189,7 +189,7 @@ class Product extends Model
     {
         $img = $this->primaryImage();
         if (! $img) {
-            return zp_media_url('media/brand/zapitees_logo.webp');
+            return zp_media_url('media/brand/zapitees-icon-512.webp');
         }
 
         $field = "webp_{$width}";

@@ -42,5 +42,5 @@
              class="{{ $class }}">
     </picture>
 @else
-    <img src="{{ zp_media_url('media/brand/zapitees_logo.webp') }}" alt="{{ $alt }}" class="{{ $class }}">
+    <img src="{{ zp_media_url('media/brand/zapitees-icon-512.webp') }}" alt="{{ $alt }}" class="{{ $class }}">
 @endif

@@ -27,6 +27,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName('Zapitees Admin')
+            ->brandLogo(fn () => asset('media/brand/zapitees-logo-light.webp'))
+            ->darkModeBrandLogo(fn () => asset('media/brand/zapitees-logo-dark.webp'))
+            ->brandLogoHeight('2.75rem')
+            ->favicon(asset('media/brand/zapitees-icon-192.png'))
             ->login()
             ->colors([
                 'primary' => Color::hex('#840000'),

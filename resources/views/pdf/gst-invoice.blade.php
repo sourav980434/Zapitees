@@ -18,6 +18,9 @@
 </head>
 <body>
     <div class="header">
+        @if (is_file(public_path('media/brand/zapitees-logo-light.png')))
+            <img src="{{ public_path('media/brand/zapitees-logo-light.png') }}" alt="Zapitees" style="height:44px;width:auto;margin-bottom:6px;display:block;">
+        @endif
         <div class="brand">ZAPITEES &mdash; {{ $legalName }}</div>
         <div class="sub">TELL YOUR STORY &bull; KOLKATA</div>
         <p style="margin:6px 0 0;font-size:11px;">
